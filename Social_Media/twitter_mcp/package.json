@@ -1,0 +1,15 @@
+{
+  "name": "twitter-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for Twitter/X — tweet drafts, mentions, analytics via Twitter API v2",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^3.22.0",
+    "node-fetch": "^3.3.2"
+  }
+}

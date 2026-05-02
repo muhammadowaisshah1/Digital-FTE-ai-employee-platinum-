@@ -1,0 +1,14 @@
+{
+  "name": "twitter-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for Twitter/X integration — post tweets and get engagement summaries",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^3.22.0"
+  }
+}

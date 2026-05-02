@@ -1,0 +1,16 @@
+{
+  "name": "odoo-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for Odoo 19 accounting integration — invoices, expenses, balances, transactions",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test_mcp.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^3.22.0",
+    "xmlrpc": "^1.3.2"
+  }
+}

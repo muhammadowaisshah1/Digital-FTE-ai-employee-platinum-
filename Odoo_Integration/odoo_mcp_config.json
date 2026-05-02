@@ -1,0 +1,64 @@
+{
+  "_comment": "Odoo MCP Server configuration for Claude Code / Silver Tier AI Employee",
+  "_usage": "Add the 'odoo-accounting' block to your claude_code_config.json mcpServers section",
+
+  "mcpServers": {
+    "odoo-accounting": {
+      "command": "node",
+      "args": [
+        "D:/Digital_FTEs/Silver Tier/mcp-servers/odoo-mcp/index.js"
+      ],
+      "env": {
+        "ODOO_URL":      "${ODOO_URL}",
+        "ODOO_DB":       "${ODOO_DB}",
+        "ODOO_USERNAME": "${ODOO_USERNAME}",
+        "ODOO_PASSWORD": "${ODOO_PASSWORD}",
+        "VAULT_PATH":    "${VAULT_PATH}"
+      }
+    }
+  },
+
+  "tools_exposed": [
+    {
+      "name": "get_account_balance",
+      "requires_approval": false,
+      "description": "Read current account balances from Chart of Accounts"
+    },
+    {
+      "name": "create_invoice",
+      "requires_approval": true,
+      "approval_path": "AI_Employee_Vault/Pending_Approval/",
+      "description": "Draft customer invoice — writes to /Pending_Approval first"
+    },
+    {
+      "name": "log_expense",
+      "requires_approval": true,
+      "approval_path": "AI_Employee_Vault/Pending_Approval/",
+      "description": "Log vendor bill / expense — writes to /Pending_Approval first"
+    },
+    {
+      "name": "get_transactions",
+      "requires_approval": false,
+      "description": "Read recent posted transactions"
+    },
+    {
+      "name": "get_financial_summary",
+      "requires_approval": false,
+      "description": "Weekly or monthly P&L snapshot"
+    }
+  ],
+
+  "odoo_connection": {
+    "url":      "http://localhost:8069",
+    "database": "ai_employee_accounting",
+    "protocol": "xmlrpc/2",
+    "note":     "Credentials loaded from environment variables — never hardcode here"
+  },
+
+  "vault_integration": {
+    "pending_approval_dir": "AI_Employee_Vault/Pending_Approval",
+    "audit_log_dir":        "AI_Employee_Vault/Logs",
+    "audit_log_format":     "audit_YYYY-MM-DD.jsonl",
+    "approval_file_format": "APPROVAL_TIMESTAMP_odoo_ACTION.json"
+  }
+}

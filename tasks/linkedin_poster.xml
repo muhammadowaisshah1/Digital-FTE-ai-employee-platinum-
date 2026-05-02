@@ -1,0 +1,40 @@
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>AI Employee Silver Tier — Run linkedin_poster.py every 2 hours</Description>
+    <Author>Syed Owais Shah</Author>
+  </RegistrationInfo>
+
+  <Triggers>
+    <TimeTrigger>
+      <Repetition>
+        <Interval>PT2H</Interval>
+        <StopAtDurationEnd>false</StopAtDurationEnd>
+      </Repetition>
+      <StartBoundary>2026-02-19T08:00:00</StartBoundary>
+      <Enabled>true</Enabled>
+    </TimeTrigger>
+  </Triggers>
+
+  <Principals>
+    <Principal id="Author">
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>HighestAvailable</RunLevel>
+    </Principal>
+  </Principals>
+
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <ExecutionTimeLimit>PT30M</ExecutionTimeLimit>
+    <Hidden>true</Hidden>
+  </Settings>
+
+  <Actions Context="Author">
+    <Exec>
+      <Command>python</Command>
+      <Arguments>linkedin_poster.py --dry-run</Arguments>
+      <WorkingDirectory>D:\Digital_FTEs\Silver Tier</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

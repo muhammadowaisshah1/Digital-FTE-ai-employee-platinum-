@@ -1,0 +1,40 @@
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Description>AI Employee Silver Tier — Generate daily summary report at 8 AM</Description>
+    <Author>Syed Owais Shah</Author>
+  </RegistrationInfo>
+
+  <Triggers>
+    <CalendarTrigger>
+      <StartBoundary>2026-02-20T08:00:00</StartBoundary>
+      <Enabled>true</Enabled>
+      <ScheduleByDay>
+        <DaysInterval>1</DaysInterval>
+      </ScheduleByDay>
+    </CalendarTrigger>
+  </Triggers>
+
+  <Principals>
+    <Principal id="Author">
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>HighestAvailable</RunLevel>
+    </Principal>
+  </Principals>
+
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <ExecutionTimeLimit>PT10M</ExecutionTimeLimit>
+    <Hidden>true</Hidden>
+    <StartWhenAvailable>true</StartWhenAvailable>
+  </Settings>
+
+  <Actions Context="Author">
+    <Exec>
+      <Command>python</Command>
+      <Arguments>daily_summary.py</Arguments>
+      <WorkingDirectory>D:\Digital_FTEs\Silver Tier</WorkingDirectory>
+    </Exec>
+  </Actions>
+</Task>

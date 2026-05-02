@@ -1,0 +1,94 @@
+{
+  "_comment": "CEO Briefing Scheduler Configuration — Gold Tier AI Employee",
+
+  "schedule": {
+    "frequency":   "weekly",
+    "day":         "Sunday",
+    "time_pkt":    "23:00",
+    "time_utc":    "18:00",
+    "cron":        "0 18 * * 0",
+    "week_offset": 0,
+    "timezone":    "Asia/Karachi"
+  },
+
+  "data_sources": {
+    "done_tasks": {
+      "enabled": true,
+      "path":    "AI_Employee_Vault/Done/",
+      "description": "All .md files completed this week"
+    },
+    "audit_logs": {
+      "enabled": true,
+      "path":    "AI_Employee_Vault/Logs/",
+      "formats": ["*.json", "*.jsonl", "*.json.gz"],
+      "description": "Action audit trail from all components"
+    },
+    "analytics": {
+      "enabled": true,
+      "path":    "AI_Employee_Vault/Analytics/",
+      "description": "Daily summary .md files"
+    },
+    "health": {
+      "enabled": true,
+      "path":    "AI_Employee_Vault/Logs/health.json",
+      "description": "Latest system health check"
+    },
+    "approvals": {
+      "enabled": true,
+      "path":    "AI_Employee_Vault/Logs/approvals.json",
+      "description": "Approval history"
+    },
+    "ralph_loops": {
+      "enabled": true,
+      "path":    "AI_Employee_Vault/Logs/ralph_loops.json",
+      "description": "Autonomous loop run history"
+    },
+    "odoo_financials": {
+      "enabled": true,
+      "url":     "http://localhost:8069",
+      "database": "ai_employee_accounting",
+      "models": ["account.move", "account.payment", "account.account"],
+      "description": "Revenue, expenses, invoices, cash flow from Odoo"
+    },
+    "business_goals": {
+      "enabled": true,
+      "path":    "AI_Employee_Vault/Business_Goals.md",
+      "description": "KPI targets and alert thresholds"
+    }
+  },
+
+  "output": {
+    "path":   "CEO_Briefings/",
+    "format": "YYYY-MM-DD_Briefing.md",
+    "also_copy_to_vault": "AI_Employee_Vault/Reports/",
+    "keep_last_n": 52
+  },
+
+  "notifications": {
+    "desktop_notification": true,
+    "create_needs_action":  false,
+    "log_to_audit":         true,
+    "briefing_file_alert":  true
+  },
+
+  "thresholds": {
+    "error_rate_warning_pct":    5,
+    "error_rate_critical_pct":   15,
+    "success_rate_warning_pct":  90,
+    "success_rate_critical_pct": 80,
+    "slow_action_ms":            5000,
+    "pending_approvals_warn":    5,
+    "overdue_invoices_warn":     2,
+    "revenue_warn_pct":          70,
+    "expense_overrun_pct":       140
+  },
+
+  "pm2": {
+    "name":          "ceo-briefing",
+    "script":        "python",
+    "args":          "CEO_Briefings/ceo_briefing_generator.py",
+    "cron_restart":  "0 18 * * 0",
+    "autorestart":   false,
+    "watch":         false
+  }
+}

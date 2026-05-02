@@ -1,0 +1,45 @@
+# Secrets / credentials
+.env
+.env.*
+credentials.json
+token.json
+*.key
+*.pem
+
+# Sessions
+.whatsapp_session/
+.linkedin_session/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Node
+node_modules/
+
+# Logs
+logs/
+pm2-logs/
+*.log
+Logs/processed_emails.json
+Logs/processed_files.json
+Logs/emails_sent.json
+Logs/processed_whatsapp.json
+Logs/processed_linkedin.json
+Logs/linkedin_posts.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.obsidian/
+
+# Local Claude config
+.claude/settings.local.json
